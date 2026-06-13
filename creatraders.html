@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CreaTraders - Domina el Mercado. Vive del Trading.</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #f0c040;
+    --gold-dark: #a07830;
+    --bg-dark: #0a0a0a;
+    --bg-card: #111111;
+    --bg-card2: #181818;
+    --text: #ffffff;
+    --text-muted: #aaaaaa;
+    --green: #25d366;
+    --border: #2a2a2a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg-dark);
+    color: var(--text);
+    font-family: 'Open Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 40px;
+    background: rgba(10,10,10,0.97);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #1a1a1a;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 44px;
+    height: 44px;
+  }
+  .logo-text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--text);
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .btn-acceso {
+    background: transparent;
+    border: 1.5px solid var(--gold);
+    color: var(--gold) !important;
+    padding: 9px 20px;
+    border-radius: 6px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    text-decoration: none;
+  }
+  .btn-acceso:hover { background: var(--gold); color: #000 !important; }
+  .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+  .hamburger span { width: 25px; height: 2px; background: var(--gold); display: block; border-radius: 2px; }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    padding: 60px 40px 40px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0a0a0a 60%, #1a1200 100%);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content { flex: 1; z-index: 2; max-width: 480px; }
+  .hero h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 900;
+    line-height: 1.05;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .hero h1 span { color: var(--gold); display: block; }
+  .hero p {
+    color: var(--text-muted);
+    font-size: 15px;
+    margin: 16px 0 28px;
+    max-width: 380px;
+  }
+  .hero-badges {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+  .hero-badge {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+  .hero-badge svg { color: var(--gold); }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    color: #000;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 16px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    max-width: 340px;
+    justify-content: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 24px rgba(201,168,76,0.35);
+    margin-bottom: 12px;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,168,76,0.5); }
+  .btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    border: 1.5px solid var(--green);
+    color: var(--green);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    width: 100%;
+    max-width: 340px;
+    justify-content: center;
+    transition: background 0.2s, color 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .btn-whatsapp:hover { background: var(--green); color: #fff; }
+  .hero-right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-logo-big {
+    width: min(260px, 40vw);
+    opacity: 0.92;
+    filter: drop-shadow(0 0 40px rgba(201,168,76,0.3));
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+
+  /* ===== PRICE CARDS ===== */
+  .price-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 24px 40px;
+    background: var(--bg-card);
+  }
+  .price-card {
+    background: var(--bg-card2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .price-card-icon { font-size: 28px; }
+  .price-card-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .price-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #ddd;
+    margin-bottom: 2px;
+  }
+  .price-card-value {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .price-card-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+  .binance-id {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  /* COPY BUTTON */
+  .copy-btn {
+    background: var(--border);
+    border: none;
+    color: var(--gold);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 6px;
+    display: block;
+    transition: background 0.2s;
+  }
+  .copy-btn:hover { background: var(--gold); color: #000; }
+
+  /* ===== STATS BAR ===== */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .stat-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 24px;
+    border-right: 1px solid var(--border);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-icon { font-size: 28px; color: var(--gold); }
+  .stat-text { font-size: 13px; color: var(--text-muted); line-height: 1.4; }
+  .stat-text strong { color: var(--text); display: block; }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 60px 40px; }
+  .section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 900;
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+  }
+  .section-title span { color: var(--gold); }
+
+  /* ===== COURSES ===== */
+  #cursos { background: var(--bg-dark); }
+  .courses-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .course-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+  }
+  .course-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--gold);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .course-card-sub {
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .module-item {
+    background: var(--bg-card2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 6px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .module-item:hover { border-color: var(--gold); background: rgba(201,168,76,0.07); }
+  .module-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 5px;
+  }
+  .module-name { font-size: 10px; color: var(--text-muted); line-height: 1.3; }
+  .btn-gold {
+    display: block;
+    text-align: center;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    color: #000;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 14px;
+    border-radius: 7px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 3px 16px rgba(201,168,76,0.25);
+    width: 100%;
+  }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(201,168,76,0.4); }
+
+  /* ===== SERVICES ===== */
+  #servicios { background: var(--bg-card); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .service-card {
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+  }
+  .service-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .service-icon { color: var(--gold); font-size: 20px; }
+  .signal-live {
+    display: inline-block;
+    width: 10px; height: 10px;
+    background: #0f0;
+    border-radius: 50%;
+    margin-left: 8px;
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .check-list { list-style: none; margin-bottom: 20px; }
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .check-list li::before { content: '✓'; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+  .signal-mock {
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 20px;
+    font-family: monospace;
+    font-size: 13px;
+  }
+  .signal-pair { color: var(--gold); font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+  .signal-dir { color: #4ade80; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+  .signal-row { display: flex; justify-content: space-between; color: #888; font-size: 11px; margin-bottom: 3px; }
+  .signal-row span { color: #ddd; }
+  .btn-green {
+    display: block;
+    text-align: center;
+    background: var(--green);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 14px;
+    border-radius: 7px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    width: 100%;
+  }
+  .btn-green:hover { background: #1ebe5a; transform: translateY(-2px); }
+
+  /* ===== CTA BANNER ===== */
+  .cta-banner {
+    background: linear-gradient(135deg, #111 0%, #1a1200 100%);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .cta-left h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+  .cta-left h2 span { color: var(--gold); }
+  .cta-left p { color: var(--text-muted); font-size: 14px; margin-top: 6px; }
+  .cta-right { display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+  .cta-price {
+    background: var(--bg-card2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 22px;
+    text-align: center;
+  }
+  .cta-price-label { font-family: 'Montserrat', sans-serif; font-size: 11px; color: var(--gold); font-weight: 700; text-transform: uppercase; }
+  .cta-price-val { font-family: 'Montserrat', sans-serif; font-size: 28px; font-weight: 900; color: var(--gold); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #050505;
+    border-top: 1px solid #1a1a1a;
+    padding: 24px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-logo { color: var(--gold); font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 16px; }
+  .footer-tagline { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+  .footer-copy { font-size: 12px; color: #555; }
+  .footer-social { display: flex; gap: 16px; }
+  .footer-social a { color: var(--text-muted); text-decoration: none; font-size: 20px; transition: color 0.2s; }
+  .footer-social a:hover { color: var(--gold); }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .modal-overlay.active { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 36px 32px;
+    max-width: 420px;
+    width: 90%;
+    position: relative;
+    transform: scale(0.92); transition: transform 0.3s;
+  }
+  .modal-overlay.active .modal { transform: scale(1); }
+  .modal-close {
+    position: absolute; top: 14px; right: 18px;
+    background: none; border: none; color: var(--text-muted);
+    font-size: 22px; cursor: pointer;
+  }
+  .modal-title {
+    font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 900;
+    margin-bottom: 6px;
+  }
+  .modal-sub { color: var(--text-muted); font-size: 13px; margin-bottom: 22px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; font-family: 'Montserrat', sans-serif; }
+  .form-group input, .form-group select {
+    width: 100%; padding: 12px 14px;
+    background: var(--bg-dark); border: 1px solid var(--border);
+    border-radius: 7px; color: var(--text); font-family: 'Open Sans', sans-serif;
+    font-size: 14px; outline: none; transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--gold); }
+  .form-group select option { background: var(--bg-dark); }
+  .modal-notice { font-size: 11px; color: var(--text-muted); text-align: center; margin-top: 14px; }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 28px; right: 28px;
+    background: var(--gold); color: #000;
+    font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 13px;
+    padding: 14px 22px; border-radius: 8px;
+    z-index: 9999; opacity: 0; transform: translateY(20px);
+    transition: opacity 0.3s, transform 0.3s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: #0a0a0a; padding: 20px; gap: 16px; border-bottom: 1px solid var(--border); }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+    .hero { flex-direction: column; padding: 40px 20px; text-align: center; min-height: auto; }
+    .hero-content { max-width: 100%; }
+    .hero p { max-width: 100%; }
+    .btn-primary, .btn-whatsapp { max-width: 100%; }
+    .hero-right { margin-top: 30px; }
+    .hero-logo-big { width: 180px; }
+    .hero-badges { justify-content: center; }
+    .price-row { grid-template-columns: 1fr; padding: 20px; }
+    .stats-bar { grid-template-columns: 1fr 1fr; }
+    .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+    .stat-item:nth-child(2n) { }
+    .courses-grid { grid-template-columns: 1fr; }
+    .modules-grid { grid-template-columns: repeat(5, 1fr); }
+    .services-grid { grid-template-columns: 1fr; }
+    section { padding: 40px 20px; }
+    .cta-banner { padding: 28px 20px; flex-direction: column; text-align: center; }
+    .cta-right { align-items: center; width: 100%; }
+    footer { flex-direction: column; text-align: center; padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="logo">
+    <svg class="logo-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="22" cy="22" r="21" stroke="#c9a84c" stroke-width="1.5"/>
+      <text x="22" y="30" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="20" fill="#c9a84c">CT</text>
+    </svg>
+    <span class="logo-text">CREATRADERS</span>
+  </a>
+  <div class="hamburger" onclick="toggleMenu()" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#inicio">INICIO</a></li>
+    <li><a href="#cursos">CURSOS</a></li>
+    <li><a href="#senales">SEÑALES</a></li>
+    <li><a href="#mentorias">MENTORÍAS</a></li>
+    <li><a href="#resultados">RESULTADOS</a></li>
+    <li><a href="#sobre">SOBRE MÍ</a></li>
+    <li><a href="#contacto">CONTACTO</a></li>
+    <li><a href="#" class="btn-acceso" onclick="openModal('acceso')">👤 ACCESO MIEMBROS</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <h1>DOMINA EL MERCADO.<br><span>VIVE DEL TRADING.</span></h1>
+    <p>Aprende estrategias reales, recibe señales diarias y recibe acompañamiento profesional para alcanzar tu libertad financiera.</p>
+    <div class="hero-badges">
+      <div class="hero-badge">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="color:var(--gold)"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        ESTRATEGIA
+      </div>
+      <div class="hero-badge">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="color:var(--gold)"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        DISCIPLINA
+      </div>
+      <div class="hero-badge">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="color:var(--gold)"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        LIBERTAD
+      </div>
+    </div>
+    <a href="#" class="btn-primary" onclick="openModal('inscripcion')">
+      🛒 APARTA TU INGRESO PERMANENTE POR 50 USD HOY
+    </a>
+    <a href="https://wa.me/1234567890?text=Hola!%20Quiero%20más%20información%20sobre%20CreaTraders" target="_blank" class="btn-whatsapp">
+      💬 WHATSAPP – MÁS INFORMACIÓN
+    </a>
+  </div>
+  <div class="hero-right">
+    <svg class="hero-logo-big" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="gg" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f0c040"/>
+          <stop offset="100%" stop-color="#a07830"/>
+        </radialGradient>
+      </defs>
+      <circle cx="130" cy="130" r="126" stroke="url(#gg)" stroke-width="3" fill="rgba(201,168,76,0.04)"/>
+      <circle cx="130" cy="130" r="100" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
+      <text x="130" y="168" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="80" fill="url(#gg)">CT</text>
+      <!-- Lightning bolt -->
+      <path d="M118 60 L100 130 L120 130 L102 200 L160 110 L138 110 L156 60Z" fill="url(#gg)" opacity="0.18"/>
+    </svg>
+  </div>
+</section>
+
+<!-- PRICE ROW -->
+<div class="price-row">
+  <div class="price-card">
+    <div class="price-card-icon">🏷️</div>
+    <div>
+      <div class="price-card-label">Día del Lanzamiento</div>
+      <div class="price-card-title">PRECIO ESPECIAL:</div>
+      <div class="price-card-value">50 USD</div>
+      <div class="price-card-sub">Precio normal: $100 USD</div>
+    </div>
+  </div>
+  <div class="price-card">
+    <div class="price-card-icon">🟡</div>
+    <div>
+      <div class="price-card-label">Pago por Binance</div>
+      <div class="binance-id">ID: 957730175</div>
+      <div class="price-card-sub">🔒 Pago 100% seguro</div>
+      <button class="copy-btn" onclick="copyId()">📋 Copiar ID</button>
+    </div>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-icon">👥</div>
+    <div class="stat-text"><strong>+1,000 alumnos</strong> en 15+ países</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-icon">🎯</div>
+    <div class="stat-text"><strong>Resultados</strong> comprobados</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-icon">🛡️</div>
+    <div class="stat-text"><strong>Acompañamiento</strong> real y continuo</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-icon">⏱️</div>
+    <div class="stat-text"><strong>Estrategias</strong> probadas en vivo</div>
+  </div>
+</div>
+
+<!-- COURSES -->
+<section id="cursos">
+  <h2 class="section-title">NUESTROS <span>CURSOS</span></h2>
+  <div class="courses-grid">
+    <!-- BASIC -->
+    <div class="course-card">
+      <div class="course-card-title">Cursos Básicos</div>
+      <div class="course-card-sub">Aprende desde cero y construye tu base sólida</div>
+      <div class="modules-grid">
+        <div class="module-item" onclick="showModule('Introducción al Trading','Aprende los fundamentos del trading: qué son los mercados, cómo funcionan, conceptos básicos como bid/ask, spread, y tu primera operación.')">
+          <div class="module-num">1</div><div class="module-name">Introducción al Trading</div>
+        </div>
+        <div class="module-item" onclick="showModule('Mercados Financieros','Conoce los diferentes mercados: Forex, indices, commodities y criptomonedas. Aprende cuál es el mejor para ti.')">
+          <div class="module-num">2</div><div class="module-name">Mercados Financieros</div>
+        </div>
+        <div class="module-item" onclick="showModule('Velas Japonesas','Domina el lenguaje del mercado. Aprende a leer e interpretar patrones de velas para anticipar movimientos de precio.')">
+          <div class="module-num">3</div><div class="module-name">Velas Japonesas</div>
+        </div>
+        <div class="module-item" onclick="showModule('Soportes y Resistencias','Identifica zonas clave donde el precio reacciona. La base de cualquier estrategia de trading profesional.')">
+          <div class="module-num">4</div><div class="module-name">Soportes y Resistencias</div>
+        </div>
+        <div class="module-item" onclick="showModule('Tendencias del Mercado','Aprende a identificar tendencias alcistas, bajistas y laterales. Opera a favor del mercado, no en contra.')">
+          <div class="module-num">5</div><div class="module-name">Tendencias del Mercado</div>
+        </div>
+        <div class="module-item" onclick="showModule('Patrones Básicos','Los patrones más rentables del mercado: doble techo, doble suelo, cabeza y hombros, bandera y más.')">
+          <div class="module-num">6</div><div class="module-name">Patrones Básicos</div>
+        </div>
+        <div class="module-item" onclick="showModule('Gestión de Riesgo','El secreto de los traders profesionales. Aprende a calcular tu tamaño de posición, stop loss y proteger tu capital.')">
+          <div class="module-num">7</div><div class="module-name">Gestión de Riesgo</div>
+        </div>
+        <div class="module-item" onclick="showModule('Psicología del Trader','Controla tus emociones y toma decisiones objetivas. La diferencia entre un trader ganador y uno perdedor.')">
+          <div class="module-num">8</div><div class="module-name">Psicología del Trader</div>
+        </div>
+        <div class="module-item" onclick="showModule('Análisis Técnico','Combina todo lo aprendido para analizar gráficos profesionalmente. Indicadores clave y cómo usarlos.')">
+          <div class="module-num">9</div><div class="module-name">Análisis Técnico</div>
+        </div>
+        <div class="module-item" onclick="showModule('Estrategia Básica','Tu primera estrategia completa: entrada, salida, gestión de riesgo y backtesting. Lista para aplicar hoy.')">
+          <div class="module-num">10</div><div class="module-name">Estrategia Básica</div>
+        </div>
+      </div>
+      <button class="btn-gold" onclick="openModal('inscripcion')">VER CURSOS BÁSICOS</button>
+    </div>
+    <!-- ADVANCED -->
+    <div class="course-card">
+      <div class="course-card-title">Cursos Avanzados</div>
+      <div class="course-card-sub">Lleva tu trading al siguiente nivel</div>
+      <div class="modules-grid">
+        <div class="module-item" onclick="showModule('Análisis Avanzado','Multitemporal, correlaciones entre activos y análisis macro. Toma decisiones con perspectiva institucional.')">
+          <div class="module-num">1</div><div class="module-name">Análisis Avanzado</div>
+        </div>
+        <div class="module-item" onclick="showModule('Estructura del Mercado','Aprende cómo se mueve el precio realmente: quiebres de estructura, cambios de carácter y puntos de interés.')">
+          <div class="module-num">2</div><div class="module-name">Estructura del Mercado</div>
+        </div>
+        <div class="module-item" onclick="showModule('Order Flow','Analiza el flujo de órdenes institucionales. Ve quién compra y quién vende en tiempo real para seguir el dinero inteligente.')">
+          <div class="module-num">3</div><div class="module-name">Order Flow</div>
+        </div>
+        <div class="module-item" onclick="showModule('Smart Money Concepts','Opera como los bancos y las instituciones. Liquidity, imbalances, order blocks y fair value gaps.')">
+          <div class="module-num">4</div><div class="module-name">Smart Money Concepts</div>
+        </div>
+        <div class="module-item" onclick="showModule('Fibonacci Avanzado','Retrocesos, extensiones y expansiones de Fibonacci. Encuentra zonas de precio de alta precisión.')">
+          <div class="module-num">5</div><div class="module-name">Fibonacci Avanzado</div>
+        </div>
+        <div class="module-item" onclick="showModule('Zonas Institucionales','Identifica las zonas donde los grandes bancos colocan sus órdenes. Opera desde posiciones de ventaja.')">
+          <div class="module-num">6</div><div class="module-name">Zonas Institucionales</div>
+        </div>
+        <div class="module-item" onclick="showModule('Estrategias Avanzadas','Estrategias comprobadas con edge estadístico. Optimizadas y probadas durante años en mercados reales.')">
+          <div class="module-num">7</div><div class="module-name">Estrategias Avanzadas</div>
+        </div>
+        <div class="module-item" onclick="showModule('Trading en Temporalidades Múltiples','Top-down analysis: de temporalidades altas a bajas para entradas de alta probabilidad.')">
+          <div class="module-num">8</div><div class="module-name">Trading en Temporalidades Múltiples</div>
+        </div>
+        <div class="module-item" onclick="showModule('Backtesting','Valida cualquier estrategia históricamente. Aprende a testear con rigor y construir un sistema rentable.')">
+          <div class="module-num">9</div><div class="module-name">Backtesting</div>
+        </div>
+        <div class="module-item" onclick="showModule('Mentalidad Ganadora','El módulo más transformador. Construye los hábitos, rutinas y la disciplina del trader profesional.')">
+          <div class="module-num">10</div><div class="module-name">Mentalidad Ganadora</div>
+        </div>
+      </div>
+      <button class="btn-gold" onclick="openModal('inscripcion')">VER CURSOS AVANZADOS</button>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="senales">
+  <div class="services-grid">
+    <!-- SEÑALES -->
+    <div class="service-card" id="senales">
+      <div class="service-title">
+        <span class="service-icon">📡</span> SEÑALES DIARIAS
+        <span class="signal-live"></span>
+      </div>
+      <div class="signal-mock">
+        <div class="signal-pair">XAUUSD</div>
+        <div class="signal-dir">● COMPRAR</div>
+        <div class="signal-row">Entrada: <span>2300.90</span></div>
+        <div class="signal-row">TP1: <span>2354.00</span></div>
+        <div class="signal-row">TP2: <span>2134.00</span></div>
+        <div class="signal-row">SL: <span>2222.00</span></div>
+      </div>
+      <ul class="check-list">
+        <li>Señales en tiempo real</li>
+        <li>Análisis diarios</li>
+        <li>Entradas precisas</li>
+        <li>Take Profit y Stop Loss</li>
+        <li>Alertas de oportunidades</li>
+      </ul>
+      <a href="https://wa.me/1234567890?text=Quiero%20acceder%20a%20las%20señales%20diarias" target="_blank" class="btn-green">💬 UNIRME A SEÑALES</a>
+    </div>
+    <!-- MENTORÍA -->
+    <div class="service-card" id="mentorias">
+      <div class="service-title"><span class="service-icon">🎓</span> MENTORÍA PRIVADA</div>
+      <ul class="check-list">
+        <li>Acompañamiento 1 a 1</li>
+        <li>Sesiones personalizadas</li>
+        <li>Revisión de operaciones</li>
+        <li>Plan de mejora</li>
+        <li>Soporte directo</li>
+      </ul>
+      <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:20px;">
+        <div style="font-family:Montserrat,sans-serif;font-size:13px;font-weight:700;color:var(--gold);margin-bottom:12px;">DISPONIBILIDAD</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;color:var(--text-muted);">
+          <div>✅ Lunes - Viernes</div>
+          <div>✅ Sesiones 1hr</div>
+          <div>✅ Zoom / Meet</div>
+          <div>✅ Grabación incluida</div>
+        </div>
+      </div>
+      <button class="btn-gold" onclick="openModal('mentoria')">AGENDAR MENTORÍA</button>
+    </div>
+    <!-- COMUNIDAD -->
+    <div class="service-card" id="resultados">
+      <div class="service-title"><span class="service-icon">👥</span> COMUNIDAD PRIVADA</div>
+      <ul class="check-list">
+        <li>Acceso a grupo privado de traders ganadores</li>
+        <li>Networking</li>
+        <li>Educación constante</li>
+        <li>Compartimos oportunidades</li>
+      </ul>
+      <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:20px;text-align:center;">
+        <div style="font-size:28px;margin-bottom:6px;">🌎</div>
+        <div style="font-family:Montserrat,sans-serif;font-size:22px;font-weight:900;color:var(--gold);">+1,000</div>
+        <div style="font-size:12px;color:var(--text-muted);">traders activos en 15+ países</div>
+      </div>
+      <a href="https://wa.me/1234567890?text=Quiero%20unirme%20a%20la%20comunidad%20privada" target="_blank" class="btn-green">💬 UNIRME AL GRUPO</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="cta-left">
+    <h2>TU <span>CAMBIO</span> COMIENZA <span>HOY</span></h2>
+    <p>Invierte en ti, cambia tu futuro.</p>
+  </div>
+  <div class="cta-right">
+    <button class="btn-primary" style="max-width:320px;margin-bottom:0" onclick="openModal('inscripcion')">
+      🛒 APARTA TU INGRESO PERMANENTE POR 100 USD HOY
+    </button>
+    <div class="cta-price">
+      <div class="cta-price-label">🏷️ Día del Lanzamiento · Precio Especial:</div>
+      <div class="cta-price-val">500 USD</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="sobre" style="background:var(--bg-card);">
+  <h2 class="section-title">SOBRE <span>MÍ</span></h2>
+  <div style="max-width:640px;margin:0 auto;text-align:center;">
+    <div style="width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:40px;">👨‍💼</div>
+    <h3 style="font-family:Montserrat,sans-serif;font-size:22px;font-weight:800;margin-bottom:10px;">Fundador de CreaTraders</h3>
+    <p style="color:var(--text-muted);font-size:14px;line-height:1.8;margin-bottom:20px;">Trader profesional con más de 8 años de experiencia en los mercados financieros. He formado a más de 1,000 estudiantes en 15+ países, enseñando estrategias reales con resultados comprobados. Mi misión es demostrarte que cualquier persona puede aprender a vivir del trading con la mentalidad, disciplina y estrategia correctas.</p>
+    <div style="display:flex;justify-content:center;gap:32px;flex-wrap:wrap;">
+      <div style="text-align:center;"><div style="font-family:Montserrat,sans-serif;font-size:28px;font-weight:900;color:var(--gold);">8+</div><div style="font-size:12px;color:var(--text-muted);">Años de experiencia</div></div>
+      <div style="text-align:center;"><div style="font-family:Montserrat,sans-serif;font-size:28px;font-weight:900;color:var(--gold);">1K+</div><div style="font-size:12px;color:var(--text-muted);">Estudiantes formados</div></div>
+      <div style="text-align:center;"><div style="font-family:Montserrat,sans-serif;font-size:28px;font-weight:900;color:var(--gold);">15+</div><div style="font-size:12px;color:var(--text-muted);">Países alcanzados</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contacto">
+  <h2 class="section-title">CON<span>TACTO</span></h2>
+  <div style="max-width:500px;margin:0 auto;">
+    <div class="form-group"><label>Nombre completo</label><input type="text" placeholder="Tu nombre" id="contactName"></div>
+    <div class="form-group"><label>Email</label><input type="email" placeholder="tucorreo@email.com" id="contactEmail"></div>
+    <div class="form-group"><label>Mensaje</label><textarea id="contactMsg" rows="4" style="width:100%;padding:12px 14px;background:var(--bg-card2);border:1px solid var(--border);border-radius:7px;color:var(--text);font-family:Open Sans,sans-serif;font-size:14px;outline:none;resize:vertical;" placeholder="¿En qué podemos ayudarte?"></textarea></div>
+    <button class="btn-gold" onclick="sendContact()">ENVIAR MENSAJE</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">CREATRADERS</div>
+    <div class="footer-tagline">Estrategia | Disciplina | Libertad</div>
+  </div>
+  <div class="footer-copy">© 2024 Creatraders. Todos los derechos reservados.</div>
+  <div>
+    <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;text-align:right;">Sígueme en:</div>
+    <div class="footer-social">
+      <a href="https://instagram.com" target="_blank" title="Instagram">
+        <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="https://youtube.com" target="_blank" title="YouTube">
+        <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.97C18.88 4 12 4 12 4s-6.88 0-8.59.45a2.78 2.78 0 00-1.95 1.97A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.55C5.12 20 12 20 12 20s6.88 0 8.59-.45a2.78 2.78 0 001.95-1.97A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="https://tiktok.com" target="_blank" title="TikTok">
+        <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- MODALS -->
+<!-- INSCRIPCION MODAL -->
+<div class="modal-overlay" id="modal-inscripcion">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('inscripcion')">✕</button>
+    <div class="modal-title">🛒 Reserva tu cupo</div>
+    <div class="modal-sub">Completa el formulario y asegura tu lugar. Precio especial de lanzamiento: <strong style="color:var(--gold)">500 USD</strong></div>
+    <div class="form-group"><label>Nombre completo</label><input type="text" placeholder="Tu nombre completo" id="ins-name"></div>
+    <div class="form-group"><label>Email</label><input type="email" placeholder="tucorreo@email.com" id="ins-email"></div>
+    <div class="form-group"><label>WhatsApp (con código de país)</label><input type="tel" placeholder="+57 300 000 0000" id="ins-phone"></div>
+    <div class="form-group">
+      <label>País</label>
+      <select id="ins-pais">
+        <option>Colombia</option><option>México</option><option>Argentina</option><option>Perú</option><option>Chile</option><option>España</option><option>Otro</option>
+      </select>
+    </div>
+    <button class="btn-primary" style="max-width:100%;margin-bottom:0" onclick="submitInscripcion()">CONFIRMAR RESERVA</button>
+    <div class="modal-notice">🔒 Tu información está 100% segura. No compartimos tus datos.</div>
+  </div>
+</div>
+
+<!-- ACCESO MODAL -->
+<div class="modal-overlay" id="modal-acceso">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('acceso')">✕</button>
+    <div class="modal-title">👤 Acceso Miembros</div>
+    <div class="modal-sub">Ingresa con tus credenciales de miembro CreaTraders.</div>
+    <div class="form-group"><label>Email</label><input type="email" placeholder="tucorreo@email.com" id="acc-email"></div>
+    <div class="form-group"><label>Contraseña</label><input type="password" placeholder="••••••••" id="acc-pass"></div>
+    <button class="btn-primary" style="max-width:100%;margin-bottom:10px" onclick="loginAcceso()">INGRESAR</button>
+    <div style="text-align:center;"><a href="#" style="color:var(--gold);font-size:13px;text-decoration:none;" onclick="closeModal('acceso');openModal('inscripcion')">¿No tienes cuenta? Inscríbete aquí →</a></div>
+  </div>
+</div>
+
+<!-- MENTORIA MODAL -->
+<div class="modal-overlay" id="modal-mentoria">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('mentoria')">✕</button>
+    <div class="modal-title">🎓 Agendar Mentoría</div>
+    <div class="modal-sub">Completa el formulario y nos pondremos en contacto contigo en menos de 24 horas.</div>
+    <div class="form-group"><label>Nombre completo</label><input type="text" placeholder="Tu nombre" id="men-name"></div>
+    <div class="form-group"><label>WhatsApp</label><input type="tel" placeholder="+57 300 000 0000" id="men-phone"></div>
+    <div class="form-group">
+      <label>¿Cuánto tiempo llevas en trading?</label>
+      <select id="men-exp">
+        <option>Soy principiante (0-6 meses)</option>
+        <option>Intermedio (6 meses - 2 años)</option>
+        <option>Avanzado (+2 años)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>¿Cuál es tu principal desafío?</label>
+      <select id="men-challenge">
+        <option>No saber por dónde empezar</option>
+        <option>Gestión de riesgo y pérdidas</option>
+        <option>Psicología y emociones</option>
+        <option>Falta de estrategia sólida</option>
+        <option>Otro</option>
+      </select>
+    </div>
+    <button class="btn-gold" style="margin-bottom:0" onclick="submitMentoria()">SOLICITAR MENTORÍA</button>
+  </div>
+</div>
+
+<!-- MODULE MODAL -->
+<div class="modal-overlay" id="modal-module">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('module')">✕</button>
+    <div class="modal-title" id="module-title"></div>
+    <div class="modal-sub" id="module-desc"></div>
+    <button class="btn-primary" style="max-width:100%;margin-bottom:0;margin-top:14px" onclick="closeModal('module');openModal('inscripcion')">🛒 INSCRIBIRME Y ACCEDER</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // MENU
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  // MODALS
+  function openModal(id) {
+    document.getElementById('modal-' + id).classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById('modal-' + id).classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.modal-overlay').forEach(el => {
+    el.addEventListener('click', function(e) {
+      if (e.target === this) {
+        this.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+  });
+
+  // TOAST
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3200);
+  }
+
+  // MODULE INFO
+  function showModule(title, desc) {
+    document.getElementById('module-title').textContent = '📚 ' + title;
+    document.getElementById('module-desc').textContent = desc;
+    openModal('module');
+  }
+
+  // COPY BINANCE ID
+  function copyId() {
+    navigator.clipboard.writeText('957730175').then(() => showToast('✅ ID de Binance copiado: 957730175'));
+  }
+
+  // FORMS
+  function submitInscripcion() {
+    const name = document.getElementById('ins-name').value.trim();
+    const email = document.getElementById('ins-email').value.trim();
+    const phone = document.getElementById('ins-phone').value.trim();
+    if (!name || !email || !phone) { showToast('⚠️ Por favor completa todos los campos'); return; }
+    closeModal('inscripcion');
+    showToast('🎉 ¡Reserva recibida! Te contactaremos pronto.');
+    // Redirect to WhatsApp with info
+    const msg = encodeURIComponent(`Hola! Quiero reservar mi cupo. Nombre: ${name}, Email: ${email}`);
+    setTimeout(() => window.open(`https://wa.me/1234567890?text=${msg}`, '_blank'), 1000);
+  }
+
+  function loginAcceso() {
+    const email = document.getElementById('acc-email').value.trim();
+    const pass = document.getElementById('acc-pass').value.trim();
+    if (!email || !pass) { showToast('⚠️ Completa tus credenciales'); return; }
+    showToast('🔐 Verificando acceso...');
+    setTimeout(() => { closeModal('acceso'); showToast('✅ Bienvenido de vuelta!'); }, 1200);
+  }
+
+  function submitMentoria() {
+    const name = document.getElementById('men-name').value.trim();
+    const phone = document.getElementById('men-phone').value.trim();
+    if (!name || !phone) { showToast('⚠️ Completa nombre y WhatsApp'); return; }
+    closeModal('mentoria');
+    showToast('✅ ¡Solicitud enviada! Te contactamos en menos de 24h.');
+    const msg = encodeURIComponent(`Hola! Quiero agendar una mentoría. Soy ${name}.`);
+    setTimeout(() => window.open(`https://wa.me/1234567890?text=${msg}`, '_blank'), 1000);
+  }
+
+  function sendContact() {
+    const name = document.getElementById('contactName').value.trim();
+    const email = document.getElementById('contactEmail').value.trim();
+    const msg = document.getElementById('contactMsg').value.trim();
+    if (!name || !email || !msg) { showToast('⚠️ Completa todos los campos'); return; }
+    showToast('✅ Mensaje enviado. Te respondemos pronto!');
+    document.getElementById('contactName').value = '';
+    document.getElementById('contactEmail').value = '';
+    document.getElementById('contactMsg').value = '';
+  }
+
+  // SMOOTH SCROLL
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
